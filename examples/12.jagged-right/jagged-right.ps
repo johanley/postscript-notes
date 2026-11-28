@@ -22,13 +22,12 @@
 %    a bit wider than what I was originally hoping for.
 %  - hyphenation seems to be the only reasonable way to handle the largest words.
 %
-% The algos implemented here assume the following of the PostScript context:
+% The algos implemented here ASSUME THE FOLLOWING OF THE PostScript CONTEXT:
 %  - a curretpoint exists
 %  - a font is currently active
 %  - 'wd' defines the nominal right-hand limit (the width of a 'work-area')
 %  - the language is written from left to right
 %  - a proc named NEW-LINE exists 
-% 
 % It also assumes:
 %  - no hyphenation is being used
 %  - it's okay for a single word to be on the final line (perhaps corrected manually)
@@ -43,7 +42,10 @@
 %   /sp-warp : the added width of the space character (always positive here)
 %   /ltr-warp: the added width of each letter (always positive here)
 
-(base.ps) using
+(../01.base/base.ps) using
+(../04.debug/debug.ps) using
+(../07.strings/strings.ps) using
+(../07.strings/strings-windows-1252.ps) using
 
 % str limit-x -> [stats]
 % Simplest possible algo: insert a line-break if the word would go beyond a given fixed limit.
@@ -123,7 +125,7 @@
       /padded-word  bare-word  SPACE str-concat  def
       bare-word str-width  /bare-word-wd defi
       cp-x bare-word-wd add  /new-x defi
-      new-x wd sub  /line-overflow defi
+      new-x limit-x sub  /line-overflow defi
       line-overflow  bare-word-wd 2 div  gt { 
         i last-word ne {true 0 0 more-stats} if
         NEW-LINE 
@@ -139,7 +141,7 @@
 
 
 % str limit-x tolerance-x -> [stats]
-% In this version, the fixed limit is expressed as (limit-x + tolerance-x).
+% Similar to jagged-right-0, but the fixed limit is expressed as (limit-x + tolerance-x).
 % A word that passes limit-x is retained on the line iff it overshoots limit-x 
 % by less than tolerance-x.
 % 
@@ -168,8 +170,7 @@
 %  - increase the width of the space character on the line/run (capped by the /whitecap value).
 %  - if the result is STILL short of the window, then the letter spacing is increased UNIFORMLY by /letter-space-incr.
 %
-% The final result is allowed to fall short of the window; the remedial steps are 
-% not required to make up 100% of the shortfall.
+% The final result is allowed to fall short of the window; the remedial steps are not required to make up 100% of the shortfall.
 %
 % I would like these techniques to 'win' about two letters-width each, roughly speaking. 
 % Personally, I find it prudent to limit these effects, and to live with the resulting jagged-right text.
@@ -218,13 +219,16 @@
       /space-warp space-incr def
       /ltr-warp 0 def
       space-warp 0 eq {
+        (No expansions.) here
         the-segment show % no expansions 
       } {
         letter-space-incr 0 eq   expanded-spaces-wins?  or { 
           % expand spaces
+          (Expanding spaces.) here
           space-warp 0 32 the-segment widthshow   % (*) show
         } { 
           % expand spaces AND letter-spacing
+          (Expanding spaces AND letter-spacing.) here
           /ltr-warp letter-space-incr def
           space-warp 0 32 ltr-warp 0 the-segment awidthshow   % (**) show
         } ifelse

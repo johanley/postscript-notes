@@ -1,0 +1,141 @@
+%!PS-Adobe-3.0
+
+% RENDER TEXT WITH A JAGGED-RIGHT MARGIN.
+
+% Example command line:
+%  C:\ghostscript\gs10.08.0\bin\gswin64c.exe -dNOSAFER -sDEVICE=pdfwrite -o use-jagged-right.pdf use-jagged-right.ps
+
+(../02.using/using.ps) run
+(../01.base/base.ps) using
+(../05.font-management/fonts.ps) using
+(../07.strings/strings.ps) using
+(../07.strings/strings-windows-1252.ps) using
+(jagged-right.ps) using
+(../08.text-align/text-align.ps) using
+
+% Return the vertical gap between lines of text.
+% This is sensitive to the size of the current font.
+/leading { 2.2 em } def
+
+% Move the currentpoint to the start of the next line.
+% Move down using the 'leading' proc.
+/NEW-LINE {
+  cp-y ht eq  cp-x 0 eq  and {
+    % y = ht and x = 0
+    % at the top of the page, so don't do anything! 
+  } {
+    0 cp-y leading sub moveto
+  } ifelse
+} bind def
+
+/NEW-PARA {
+  NEW-LINE 
+  NEW-LINE 
+} bind def
+
+% This will call /BeginPage (a configured proc in the device-directory)
+/NEW-PAGE {
+  showpage
+} bind def
+
+% int - number of times showpage has been called: 0, 1,...
+% The passed int can be used to provide a page number.
+% For each new page, the initgraphics operator is called; that resets many items, 
+% including the CTM, path, and currentpoint. The font is not affected, however.
+/start-new-page {
+  pop
+  % the work-box needs to be re-set for each new page
+  wd 10 pct   ht 5 pct translate % bottom left of the work-box
+  0 ht moveto % where the text will start
+} bind def
+
+
+/page-width  8.5 72 mul def
+/page-height 11 72 mul def 
+/wd page-width 80 pct def   
+/ht page-height 90 pct def   
+
+<<
+  /PageSize [page-width  page-height]
+  /BeginPage {start-new-page}  % the proc executed with each new page
+>> setpagedevice  
+<< /NeverEmbed [ ] >> setdistillerparams  % always embed fonts
+true setstrokeadjust  % minimizes off-by-one-pixel line issues
+
+/MyRegular /Helvetica windowize
+/MyBold /Helvetica-Bold windowize
+/MyItalic /Helvetica-Oblique windowize
+<< 
+  (regular) /MyRegular
+  (bold) /MyBold
+  (italic) /MyItalic
+>>
+ht 1.5 pct 
+init-my-fonts
+
+(regular) 100 use-font
+/short-text  (One of the most salient features of our culture is that there is so much bullshit. \
+Everyone knows this. Each of us contributes his share. But we tend to take the situation for granted. \
+Most people are rather confident of their ability to recognize bullshit and to avoid being taken in by it.) def
+
+/pgsave save def     
+
+ % show the nominal right-hand limit
+ 0 0 wd 50 pct ht rectstroke 
+ 
+ % str limit-x -> [stats]
+ short-text  wd 50 pct  jagged-right-0 
+ pop % don't use the stats here
+ 
+ NEW-PARA 
+ % str limit-x -> [stats]
+ short-text  wd 50 pct  jagged-right-1
+ pop 
+
+ NEW-PARA 
+ % str limit-x tolerance-x -> [stats]
+ short-text  wd 45 pct  wd 5 pct  jagged-right-2
+ pop 
+
+ NEW-PARA 
+ % str limit-x tolerance-x whitecap -> [stats]
+ short-text  wd 49 pct  wd 1 pct  0.25 ex  jagged-right-3
+ pop 
+
+ NEW-PARA 
+ % str limit-x tolerance-x whitecap letter-space-incr -> [stats]
+ short-text  wd 48 pct  wd 2 pct  1 ex  1 ex jagged-right-4
+ pop 
+
+pgsave restore
+NEW-PAGE
+
+/pgsave save def     
+
+ % show the nominal right-hand limit
+ 0.5 setlinewidth
+ 0 0 wd 50 pct ht rectstroke 
+
+ NEW-PARA 
+ (bold) 100 use-font
+ (jagged-right-3 with various settings:) show
+ (regular) 100 use-font
+
+ NEW-PARA 
+ % str limit-x tolerance-x whitecap -> [stats]
+ short-text ( 1) str-concat wd 50 pct  wd 0 pct  1 ex  jagged-right-3 pop % fat space chars; too much for my taste.
+
+ NEW-PARA 
+ short-text ( 2) str-concat  wd 50 pct  wd 0 pct  0.5 ex  jagged-right-3 pop 
+
+ NEW-PARA 
+ short-text ( 3) str-concat  wd 50 pct  wd 0 pct  0.25 ex  jagged-right-3 pop % less expansion of the space character
+
+ NEW-PARA 
+ short-text ( 4) str-concat  wd 49 pct  wd 1 pct  0.25 ex  jagged-right-3 pop 
+
+ NEW-PARA 
+ short-text ( 5) str-concat  wd 48 pct  wd 2 pct  0.25 ex  jagged-right-3 pop 
+
+pgsave restore
+NEW-PAGE
