@@ -472,14 +472,14 @@ PostScript assigns a default encoding vector when it gets a font ready for use.
 You will almost always want to replace the default encoding vector.
 For documents in Western European languages like English and French, you might want to use the `windows-1252` encoding. 
 Let's take that as an example. Here are the steps that you need to do:
-1. Your PS files need to be encoded windows-1252.
+1. Your PS files need to be encoded using windows-1252.
 2. Every time your application reads/writes a PS file, the windows-1252 encoding needs to be used.
 3. In your PS code, every time you start using a font, you need to "re-encode" the font to use windows-1252.
 
 The re-encoding of a font is necessary since the default encoding is an old Adobe encoding that nobody uses anymore (I think).
 The re-encoding code (example below) copies a font's definition into a new place, with a new font-name, and retains all of the info except for its `Encoding` entry.
-In this example, the `Encoding` entry is changed to ISOLatin-1. 
 
+In this example, the `Encoding` entry is changed to ISOLatin-1. 
 WARNING: Adobes 'ISOLatin-1' encoding seems to be specific to Adobe. 
 It doesn't match the ISO Latin encoding as defined by other parties!
 (Something weird is going on with that, but I don't know exactly what.)
@@ -504,6 +504,281 @@ Here's a procedure that re-encodes an existing font to use Adobe's ISOLatin-1 en
 ```
 
 After this is done, the new font, under the new name you have given it, is available like any other font in the system.
+
+Personally, I use the windows-1252 encoding. 
+The procedure I use to re-encode my fonts is longer, and looks like this:
+
+```
+% new-font-name old-font-name 
+% Create a new font from an existing one, which uses the windows-1252 encoding instead of the standard PostScript encoding.
+%   https://en.wikipedia.org/wiki/Windows-1252
+%   https://stackoverflow.com/questions/270672/unicode-in-postscript
+% With help from KenS, with 4 corrections to his encoding vector:
+%   https://stackoverflow.com/questions/32443178/how-do-i-encode-a-font-to-use-cp1252-windows-1252-encoding-in-postscript
+/windowize {
+  (windows-1252)
+  [
+    /.notdef
+    /.notdef
+    /.notdef
+    /.notdef
+    /.notdef
+    /.notdef
+    /.notdef
+    /.notdef
+    /.notdef
+    /.notdef
+    /.notdef
+    /.notdef
+    /.notdef
+    /.notdef
+    /.notdef
+    /.notdef
+    /.notdef
+    /.notdef
+    /.notdef
+    /.notdef
+    /.notdef
+    /.notdef
+    /.notdef
+    /.notdef
+    /.notdef
+    /.notdef
+    /.notdef
+    /.notdef
+    /.notdef
+    /.notdef
+    /.notdef
+    /.notdef
+    /space   
+    /exclam  
+    /quotedbl 
+    /numbersign
+    /dollar
+    /percent
+    /ampersand
+    /quotesingle
+    /parenleft
+    /parenright
+    /asterisk
+    /plus
+    /comma
+    /minus
+    /period
+    /slash
+    /zero
+    /one
+    /two
+    /three
+    /four
+    /five
+    /six
+    /seven
+    /eight
+    /nine
+    /colon
+    /semicolon
+    /less
+    /equal
+    /greater
+    /question
+    /at
+    /A
+    /B
+    /C
+    /D
+    /E
+    /F
+    /G
+    /H
+    /I
+    /J
+    /K
+    /L
+    /M
+    /N
+    /O
+    /P
+    /Q
+    /R
+    /S
+    /T
+    /U
+    /V
+    /W
+    /X
+    /Y
+    /Z
+    /bracketleft
+    /backslash
+    /bracketright
+    /asciicircum
+    /underscore
+    /grave
+    /a
+    /b
+    /c
+    /d
+    /e
+    /f
+    /g
+    /h
+    /i
+    /j
+    /k
+    /l
+    /m
+    /n
+    /o
+    /p
+    /q
+    /r
+    /s
+    /t
+    /u
+    /v
+    /w
+    /x
+    /y
+    /z
+    /braceleft
+    /bar
+    /braceright
+    /asciitilde
+    /.notdef % DEL
+    /Euro  
+    /.notdef
+    /quotesinglbase
+    /florin
+    /quotedblbase
+    /ellipsis
+    /dagger
+    /daggerdbl
+    /circumflex
+    /perthousand
+    /Scaron
+    /guilsinglleft
+    /OE
+    /.notdef
+    /Zcaron  
+    /.notdef
+    /.notdef
+    /quoteleft
+    /quoteright
+    /quotedblleft
+    /quotedblright
+    /bullet
+    /endash
+    /emdash
+    /tilde
+    /trademark
+    /scaron
+    /guilsinglright
+    /oe
+    /.notdef  
+    /zcaron    
+    /Ydieresis
+    /space   % NBSP
+    /exclamdown
+    /cent
+    /sterling
+    /currency
+    /yen
+    /brokenbar
+    /section
+    /dieresis
+    /copyright
+    /ordfeminine
+    /guillemotleft
+    /logicalnot   
+    /hyphen  % SHY (soft hyphen); confusion: some tools show this as a visible char
+    /registered
+    /macron
+    /ring
+    /plusminus
+    /twosuperior
+    /threesuperior
+    /acute
+    /mu
+    /paragraph
+    /periodcentered
+    /cedilla
+    /onesuperior
+    /ordmasculine
+    /guillemotright
+    /onequarter
+    /onehalf
+    /threequarters
+    /questiondown
+    /Agrave
+    /Aacute
+    /Acircumflex
+    /Atilde
+    /Adieresis
+    /Aring
+    /AE
+    /Ccedilla
+    /Egrave
+    /Eacute
+    /Ecircumflex
+    /Edieresis
+    /Igrave
+    /Iacute
+    /Icircumflex
+    /Idieresis
+    /Eth
+    /Ntilde
+    /Ograve
+    /Oacute
+    /Ocircumflex
+    /Otilde
+    /Odieresis
+    /multiply
+    /Oslash
+    /Ugrave
+    /Uacute
+    /Ucircumflex
+    /Udieresis
+    /Yacute
+    /Thorn
+    /germandbls
+    /agrave
+    /aacute
+    /acircumflex
+    /atilde
+    /adieresis
+    /aring
+    /ae
+    /ccedilla
+    /egrave
+    /eacute
+    /ecircumflex
+    /edieresis
+    /igrave
+    /iacute
+    /icircumflex
+    /idieresis
+    /eth
+    /ntilde
+    /ograve
+    /oacute
+    /ocircumflex
+    /otilde
+    /odieresis
+    /divide
+    /oslash
+    /ugrave
+    /uacute
+    /ucircumflex
+    /udieresis
+    /yacute
+    /thorn
+    /ydieresis
+  ]
+  4 2 roll
+  re-encode-font
+} bind def
+```
 
 
 
