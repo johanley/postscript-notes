@@ -462,10 +462,11 @@ This is the source of some weird characters that you sometimes see when the enco
 
 
 
-## Re-encoding Fonts to Latin-1 (8859-1)
+## Re-encoding Fonts 
 PS was first published before [Unicode](https://en.wikipedia.org/wiki/Unicode) was invented.
-It's possible to use it to print documents in languages such as Chinese, with large character sets, but 
-it's more complicated than creating a document using a Latin-1 (8859-1) encoding. (I've never done that, so I have no insight on that.) 
+It's possible to use it to print documents in languages such as Chinese, with large character sets and double-byte encodings, 
+but it's more complicated than creating a document using a single-byte encoding. 
+(I've never done that, so I have no insight on that.) 
 
 For documents in Western European languages like English and French, here are the steps that you need to do:
 1. Your PS files need to be encoded using Latin-1 (8859-1).
