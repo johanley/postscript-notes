@@ -468,16 +468,23 @@ It's possible to use it to print documents in languages such as Chinese, with la
 but it's more complicated than creating a document using a single-byte encoding. 
 (I've never used PostScript with a double-byte encoding, so I can't really help you with that.)
 
-For documents in Western European languages like English and French, here are the steps that you need to do:
-1. Your PS files need to be encoded using Latin-1 (8859-1).
-2. Every time your application reads/writes a PS file, the Latin-1 encoding needs to be used.
-3. In your PS code, every time you start using a font, you need to "re-encode" the font to use Latin-1.
+PostScript assigns a default encoding vector when it gets a font ready for use. 
+You will almost always want to replace the default encoding vector.
+For documents in Western European languages like English and French, you might want to use the `windows-1252` encoding. 
+Let's take that as an example. Here are the steps that you need to do:
+1. Your PS files need to be encoded windows-1252.
+2. Every time your application reads/writes a PS file, the windows-1252 encoding needs to be used.
+3. In your PS code, every time you start using a font, you need to "re-encode" the font to use windows-1252.
 
 The re-encoding of a font is necessary since the default encoding is an old Adobe encoding that nobody uses anymore (I think).
-The re-encoding code (below) copies a font's definition into a new place, with a new font-name, and retains all of the info except for its `Encoding` entry.
-The `Encoding` entry is changed to Latin-1 (8859-1).
+The re-encoding code (example below) copies a font's definition into a new place, with a new font-name, and retains all of the info except for its `Encoding` entry.
+In this example, the `Encoding` entry is changed to ISOLatin-1. 
 
-Here's a procedure that re-encodes an existing font:
+WARNING: Adobes 'ISOLatin-1' encoding seems to be specific to Adobe. 
+It doesn't match the ISO Latin encoding as defined by other parties!
+(Something weird is going on with that, but I don't know exactly what.)
+
+Here's a procedure that re-encodes an existing font to use Adobe's ISOLatin-1 encoding vector:
 ```
 % new-font-name old-font-name
 /latinize {
