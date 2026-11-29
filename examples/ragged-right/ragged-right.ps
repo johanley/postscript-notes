@@ -28,11 +28,11 @@
 %    [/R (This is regular text. Here's a single word of) /B (bold) /R (text.)]
 % The control codes are literal names of procs. They change font or currentposition. 
 % The strings are chopped into single words (split on whitespace), and marked with the 'show' operator in the usual way.
+% This proc doesn't change the width of the whitespace character, or do similar tricks.
 %
 % The mental model here is that of executing one 'atom' at a time. 
 % An 'atom' is a single word or a small change-of-position. 
 % This algorithm processes one word at a time. 
-% It doesn't change the width of the whitespace character, or do similar tricks.
 %
 % For each atom, probe-ahead tests are made for line-overflow (on the right) and page-overflow (on the bottom).
 % INTERESTING: those tests are made versus the 'nulldevice', and make no mark upon the output.
