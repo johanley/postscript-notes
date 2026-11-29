@@ -96,6 +96,7 @@
           % hacky: this check is used to identify the use of /show with a word.
           % probe iff the deviation is more than 1/2 the word's width.
           % this reduces the jaggedness on the right by nearly 50%.
+          % WARNING ADDED LATER: THIS 'HALF-THE-WORD' LOGIC DOESN'T GIVE VERY GOOD RESULTS, IN GENERAL 
           deviation   args 0 get stringwidth pop 2 div   lt {
             (retain on the same line) here
             /new-line? false def
