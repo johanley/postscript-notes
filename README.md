@@ -431,7 +431,7 @@ Here, a simple literal is passed to the `show` operator:
 (Hello) show
 ```
  
-It's important to understand how the system marks the letter 'H' on the page:
+** It's important to understand how the system marks the letter 'H' on the page:**
 * the system **passes a number to `show`**, not a character! **There is no 'character' data type in PS.** *In PS, 'string' means a string of numbers, all in the range 0..255.*, that are using
 an encoding
 * **the number comes *from the file's encoding of the character*. For English/French, your file encoding might be windows-1252, for example.**
