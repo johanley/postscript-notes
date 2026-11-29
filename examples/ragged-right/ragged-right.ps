@@ -1,24 +1,15 @@
 %!PS-Adobe-3.0
-%%Title: Ragged Right
-%%Version: 1.0
-%%Creator: John O'Hanley
-%%CreationDate: 2026-02-28
-%%LanguageLevel: 3.0
-%%DocumentMedia: Plain 612.0 792.0 60 white ()
-%%DocumentNeededResources: font Helvetica Helvetica-Bold Helvetica-Oblique
-%%BoundingBox: 0 0 612 792
-%%Orientation: Portrait 
-%%Pages: 1
-%%EndComments 
-
-%%BeginDefaults 
-%%EndDefaults
-
-%%BeginProlog
 
 % RENDER TEXT WITH A RAGGED-RIGHT MARGIN.
 % Also implements a large initial capital letter (drop-cap).
-% If that's removed, the implementation is simpler.
+% If that's removed, then the implementation is simpler.
+% 
+% Allows for a markup-like syntax.
+% Allows for variable start and end points for lines of text, so that the text can avoid
+% things like images or diagrams in the text block.
+
+% Example command line:
+%  C:\ghostscript\gs10.08.0\bin\gswin64c.exe -dNOSAFER -sDEVICE=pdfwrite -o ragged-right.pdf ragged-right.ps
 
 (../02.using/using.ps) run
 
@@ -26,6 +17,7 @@
 (../04.debug/debug.ps) using
 (../05.font-management/fonts.ps) using
 (../07.strings/strings.ps) using
+(../07.strings/strings-windows-1252.ps) using
 (../08.text-align/text-align.ps) using
 
 % initial-letter leading /left-limit /right-limit [atoms]
@@ -39,7 +31,8 @@
 %
 % The mental model here is that of executing one 'atom' at a time. 
 % An 'atom' is a single word or a small change-of-position. 
-% This algorithm processes one word at a time. It doesn't change the width of the whitespace character.
+% This algorithm processes one word at a time. 
+% It doesn't change the width of the whitespace character, or do similar tricks.
 %
 % For each atom, probe-ahead tests are made for line-overflow (on the right) and page-overflow (on the bottom).
 % INTERESTING: those tests are made versus the 'nulldevice', and make no mark upon the output.
@@ -263,36 +256,29 @@
   0 ht moveto % where the text will start
 } bind def
 
-%%EndProlog
 
-%%BeginSetup               
-  /page-width  8.5 72 mul def
-  /page-height 11 72 mul def 
-  /wd page-width 80 pct def   
-  /ht page-height 90 pct def   
-  <<
-    /PageSize [page-width  page-height]
-    /BeginPage {start-new-page}  % the proc executed with each new page
-  >> setpagedevice  
-  << /NeverEmbed [ ] >> setdistillerparams  % always embed fonts
-  true setstrokeadjust  % minimizes off-by-one-pixel line issues
+/page-width  8.5 72 mul def
+/page-height 11 72 mul def 
+/wd page-width 80 pct def   
+/ht page-height 90 pct def   
+<<
+  /PageSize [page-width  page-height]
+  /BeginPage {start-new-page}  % the proc executed with each new page
+>> setpagedevice  
+<< /NeverEmbed [ ] >> setdistillerparams  % always embed fonts
+true setstrokeadjust  % minimizes off-by-one-pixel line issues
 
-  /MyRegular /Helvetica latinize
-  /MyBold /Helvetica-Bold latinize
-  /MyItalic /Helvetica-Oblique latinize
-  << 
-    (regular) /MyRegular
-    (bold) /MyBold
-    (italic) /MyItalic
-  >>
-  page-height 1.5 pct 
-  init-my-fonts
-%%EndSetup 
+/MyRegular /Helvetica latinize
+/MyBold /Helvetica-Bold latinize
+/MyItalic /Helvetica-Oblique latinize
+<< 
+  (regular) /MyRegular
+  (bold) /MyBold
+  (italic) /MyItalic
+>>
+page-height 1.5 pct 
+init-my-fonts
 
-%%Page: 1 1
-%%BeginPageSetup 
- %/pgsave save def     
-%%EndPageSetup
 
   (regular) 100 use-font
   
@@ -351,8 +337,4 @@ there is no other important difference between the two.)
   ]
   text-flow-ragged-right 
 
-%pgsave restore
 showpage
-%%PageTrailer
-%%Trailer    
-%%EOF 
