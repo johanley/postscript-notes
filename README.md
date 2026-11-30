@@ -624,11 +624,10 @@ It's important to **note that none of this is needed  if *dx* and *dy* are alrea
 In that case, it's neither necessary nor desirable to pass *dx* and *dy* as params. 
 (An exception: if you want to give the data different names for some reason.)
 
-This task is very common.
-I have gone a step further, and created a procedure 
+Since this task is very common, and can get repetitive, I have gone a step further and created a `def-tmp` procedure 
 (in [base.ps](https://github.com/johanley/postscript-notes/tree/master/examples/01.base)) 
-that I call `def-tmp` that does this in a more curt style.
-It lets the caller structure the code like this:
+that does this in a more curt style.
+It lets the caller look like this:
 
 ```
 % pass dx dy as arguments
