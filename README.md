@@ -541,11 +541,12 @@ There are a number of operators that interact with the current path.
 *Appends* to the current path :
 * `lineto`, `curveto`, `arc` (and similar operators, such as `rlineto`, which use relative displacement) 
 * `closepath`
-* `show` (for text) displaces the current position to a place nearby the drawn text (as defined by the font)   
 
 *Consumes*  the current path (and clears it with an implicit `newpath`):
 * `stroke`
 * `fill` - this also implicitly calls `closepath` when needed!
+
+The `show` operator (for text) displaces the current position to a place nearby the drawn text (as defined by the font).   
 
 Note: 
 * having a `newpath` immediately after a `stroke` or `fill` is redundant.
