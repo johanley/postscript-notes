@@ -612,17 +612,33 @@ That switching is needed (unfortunately) because of how the `def` operator is de
 ```
 % pass dx dy as arguments
 /my-delightful-proc {
-10 dict begin
-  /dy exch def
-  /dx exch def
-  ...
-end 
+  10 dict begin
+    /dy exch def
+    /dx exch def
+    ...
+  end 
 }
 ```
 
 It's important to **note that none of this is needed  if *dx* and *dy* are already in the current namespace when `my-delightful-proc` is called.**
 In that case, it's neither necessary nor desirable to pass *dx* and *dy* as params. 
 (An exception: if you want to give the data different names for some reason.)
+
+This task is very common.
+I have gone a step further, and created a procedure 
+(in [base.ps](https://github.com/johanley/postscript-notes/tree/master/examples/01.base)) 
+that I call `def-tmp` that does this in a more curt style.
+It lets the caller structure the code like this:
+
+```
+% pass dx dy as arguments
+/my-delightful-proc {
+  [/dx /dy]  {
+    ... body of the proc ...
+    ... dx and dy can be referenced here ...
+  } def-tmp
+}
+```
 
 ## Idiom: Consume Nameless Data Directly From the Stack
 
