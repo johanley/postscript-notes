@@ -574,15 +574,15 @@ You can both `stroke` and `fill` the same path by wrapping the first painting op
 If the same path is used more than once, consider defining the path in its own proc.
 
 
-## Idiom: Local Variables
+## Idiom: Dictionary Scoped To A Procedure
 PS has no built-in scoping of variables to a procedure.
-You can achieve something close to that by using a temporary dictionary for your data.
+You can achieve something roughly similar to that by using a temporary dictionary for your data.
 The pattern looks like this:
 
 ```
 /my-wondrous-proc {
   10 dict begin
-    ...
+    ... define/use things in the dict ..
   end 
 }
 ```
@@ -596,7 +596,7 @@ The `end` operator simply removes/destroys the temporary dictionary when it's no
 This is just the proper use of the dictionary stack, *whose primary purpose is to be a dynamic namespace*. 
 
 Warning: this is not 100% local, in the following sense: if proc A calls a helper proc B, then proc B sees the exact same dictionary stack as proc A.
-**In the language of object-oriented programming, the "local" data behaves more like an object's *field*, rather than a local variable defined in a method.**
+**In the language of object-oriented programming, the data you define in this way behaves more like an object's *field*, rather than a local variable defined in a method.**
 
 
 ## Idiom: Move Data on the Stack into the Current Namespace
