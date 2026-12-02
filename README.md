@@ -823,6 +823,17 @@ The reason is that it makes a visually pleasing join by default.
 Adobe has the idea of *color spaces*. 
 You almost always use the CMYK color space for print outputs, and RGB for an output being viewed on a screen. 
 
+## Idiom: Ensure the Stack is Empty
+If you fail to consume things on the stack, then they will remain there forever. 
+The system will not inform you that you failed to consume it.
+
+After a page has been rendered, check to ensure the operand stack is indeed empty.
+You can do this using by temporarily putting a `pstack` at the end of the page.
+  
+(Note that the operand stack is not affected by `save-restore` operations.)
+
+See [debug.ps](https://github.com/johanley/postscript-notes/tree/master/examples/04.debug) for a proc that helps with this.
+
 
 ## Idiom: Save/Restore for Page Independence
 **Adobe very strongly recommends having pages independent of each other.**
@@ -1009,11 +1020,6 @@ In that case, you need to specify the full file path.
 
 
 
-## Ensure the Stack is Empty
-After a page has been rendered, check to ensure the operand stack is indeed empty.
-You can do this using by temporarily putting a `pstack` at the end of the page.
-  
-(Note that the operand stack is not affected by `save-restore` operations.)
 
 ## X-Height
 The vertical alignment of text can be subtle.
