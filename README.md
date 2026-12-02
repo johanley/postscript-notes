@@ -1030,12 +1030,14 @@ In that case, you need to specify the full file path.
 
 
 
-## X-Height
+## Vertical Alignment Can Be Tricky
 The vertical alignment of text can be subtle.
 If the placement of the text uses the bounding-box of the text as a whole, 
-the result can be displeasing when the text has large ascenders or descenders.
+the result can be displeasing when the text has large ascenders or descenders, and it can 
+change when the text changes.
 
-To avoid this, one might compute the placement of the text using the height of a small letter *x*, and dividing by two.
+To avoid this, one might compute the vertical placement of the text using the 
+height of some fixed text (such as a letter *x* or *M*).
 
 
 
