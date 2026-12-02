@@ -761,7 +761,7 @@ For example, in a table, you might choose the height of an *x* character in the 
 In this way, changing to a larger font will cause the table's row height to increase proportionally.
 
  
-## Consider Using Percent Coordinates
+## Idiom: Express Dimensions as a Percentage of a Representative Scale
 Probably the first decision in many projects is the choice of dimensions for the page.
 If you code explicitly to those dimensions, then that one decision will be all over your code.
 That one decision becomes more or less locked-in.
