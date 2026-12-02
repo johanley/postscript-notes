@@ -574,6 +574,35 @@ You can both `stroke` and `fill` the same path by wrapping the first painting op
 If the same path is used more than once, consider defining the path in its own proc.
 
 
+## Idiom: Use a Proc For Drawing
+Drawing operations are usually of the form
+
+```
+..translate..
+gsave
+..draw..
+grestore
+```
+
+It's possible to put that pattern into a proc, as a template:
+```
+% pass a procedure 
+% draw something, and then have this proc restore the graphics state
+/draw {
+  gsave 
+    newpath % ensures the currentpath/point is empty
+    exec  % execute the passed proc
+  grestore
+} bind def
+
+% the caller looks like this:
+100 50 translate
+{
+  ...
+} draw 
+```
+
+
 ## Idiom: Use Whitespace to Increase Legibility
 PS can be hard to read. 
 You have to sometimes concentrate on visualizing what operators are doing, and 
@@ -792,35 +821,6 @@ You can control this in different ways. For example:
 
 * set the ``GS_FONTPATH``environment variable
 * edit its ``Fontmap.GS`` config file, and add a line stating the name of the font and the corresponding file location
-
-
-## Idiom: Use a Proc For Drawing
-Drawing operations are usually of the form
-
-```
-..translate..
-gsave
-..draw..
-grestore
-```
-
-It's possible to put that pattern into a proc, as a template:
-```
-% pass a procedure 
-% draw something, and then have this proc restore the graphics state
-/draw {
-  gsave 
-    newpath % ensures the currentpath/point is empty
-    exec  % execute the passed proc
-  grestore
-} bind def
-
-% the caller looks like this:
-100 50 translate
-{
-  ...
-} draw 
-```
 
 
 ## Idiom: List The Contents of a Dictionary
