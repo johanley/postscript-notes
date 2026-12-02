@@ -585,13 +585,15 @@ Example:
  data (tidal-range) get data (tides) get cell-dx 40 pct cell-dy 50 pct daily-tide-details} draw
 ```
 
-If you add simple whitespace, to group together related items, then it's a bit easier to read. 
+Reading the above is a bit crazy.
+If you judiciously add some whitespace, to group together related items, then it is much easier to read. 
 You can also group together related items using line-breaks:
 ```
-{cell-dx 58 pct   cell-dy 23 pct   translate
+{
+ cell-dx 58 pct   cell-dy 23 pct   translate
  data(tidal-range)get   data(tides)get    
- cell-dx 40 pct   cell-dy 50 pct 
- daily-tide-details} draw
+ cell-dx 40 pct   cell-dy 50 pct   daily-tide-details
+} draw
 ```
 
 
