@@ -752,6 +752,38 @@ This second example makes a tick-mark in a circular diagram; the tick-mark radia
 } def
 ```
 
+## Idiom: Define a Representative Scale
+A proc is usually related to some region of the page.
+That region will always have something that can be used as a *representative scale* (either passed as an argument or present in the current dictionary).
+The geometry of items can then be defined as a multiple or fraction of that representative scale.
+
+For example, in a table, you might choose the height of an *x* character in the current font as a representative scale for the height of cells in the table.
+In this way, changing to a larger font will cause the table's row height to increase proportionally.
+
+ 
+## Consider Using Percent Coordinates
+Probably the first decision in many projects is the choice of dimensions for the page.
+If you code explicitly to those dimensions, then that one decision will be all over your code.
+That one decision becomes more or less locked-in.
+
+**Instead of using absolute units, you should consider using percentage units instead.**
+In that case, the decision about the actual format can be implemented in a single line of code,
+with all other coordinates being defined relative to some base as a percentage.
+
+**One of the main advantages of PostScript is that of resolution independence. 
+It seems a shame to throw that away by locking in to a single format.**
+(Note that using the `scale` operator to change size only works if the aspect ratio remains the same.)   
+
+In the web, [pages that are responsive](https://en.wikipedia.org/wiki/Responsive_web_design) to 
+changes to screen size and orientation have become ubiquitous.
+The exact same idea can be applied to print. 
+
+When you use percentages instead of absolute units, it will usually give you 90% of what you need when the aspect ratio changes significantly.
+Typically, you will still need to make small adjustments here and there to get it just right.
+The same is true on the web. 
+For example, the size of margins, *as a percent of the screen dimensions*, is usually larger when the screen is physically larger.
+ 
+
 
 
 ## Idiom: Save/Restore for Page Independence
@@ -911,37 +943,6 @@ You almost always use the CMYK color space for print outputs, and RGB for an out
 
 
 
-## Idiom: Define a Representative Scale
-A proc is usually related to some region of the page.
-That region will always have something that can be used as a *representative scale* (either passed as an argument or present in the current dictionary).
-The geometry of items can then be defined as a multiple or fraction of that representative scale.
-
-For example, in a table, you might choose the height of an *x* character in the current font as a representative scale for the height of cells in the table.
-In this way, changing to a larger font will cause the table's row height to increase proportionally.
-
- 
-## Consider Using Percent Coordinates
-Probably the first decision in many projects is the choice of dimensions for the page.
-If you code explicitly to those dimensions, then that one decision will be all over your code.
-That one decision becomes more or less locked-in.
-
-**Instead of using absolute units, you should consider using percentage units instead.**
-In that case, the decision about the actual format can be implemented in a single line of code,
-with all other coordinates being defined relative to some base as a percentage.
-
-**One of the main advantages of PostScript is that of resolution independence. 
-It seems a shame to throw that away by locking in to a single format.**
-(Note that using the `scale` operator to change size only works if the aspect ratio remains the same.)   
-
-In the web, [pages that are responsive](https://en.wikipedia.org/wiki/Responsive_web_design) to 
-changes to screen size and orientation have become ubiquitous.
-The exact same idea can be applied to print. 
-
-When you use percentages instead of absolute units, it will usually give you 90% of what you need when the aspect ratio changes significantly.
-Typically, you will still need to make small adjustments here and there to get it just right.
-The same is true on the web. 
-For example, the size of margins, *as a percent of the screen dimensions*, is usually larger when the screen is physically larger.
- 
 
 
 ## Margins That Are Sensitive to the Position of the Binding
