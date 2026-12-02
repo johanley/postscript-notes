@@ -784,6 +784,31 @@ The same is true on the web.
 For example, the size of margins, *as a percent of the screen dimensions*, is usually larger when the screen is physically larger.
  
 
+## Idiom: Always setstrokeadjust to true
+When a straight line is finally rasterized, there are off-by-one pixel issues that can arise.
+
+For example, a grid of lines that are supposed to have the same line width can actually vary slightly in width.
+To minimize such issues, use:
+
+`true setstrokeadjust`
+
+## Idiom: Convert a Character Code to a String
+A character code is a number. Sometimes you are given such numbers by a built-in operator. 
+You usually want to convert that number back into a string.
+The trick is to use the `put` operator. For example, the Blue Book has this snippet on page 167, Circular Text:
+ 
+  `( ) dup 0 charcode put`
+  
+I'm not sure why `dup` is present here.
+ 
+## Idiom: Stroke before clip
+If you have a path that you want to both `stroke` and `clip`, you likely want to perform the stroke first.
+If you clip first, then half of the stroke will likely be cut off.
+  
+## Idiom: Get Clean Joins With closepath
+When you construct a closed path, instead of closing it explicitly, you should usually 
+close it with the `closepath` operator. 
+The reason is that it makes a visually pleasing join by default.
 
 
 ## Idiom: Save/Restore for Page Independence
@@ -833,11 +858,16 @@ Ghostscript has a variation on this idea:
 
 `(some-code.ps) runlibfile`
 
+
+## Embed fonts in PDFs
+It's always safest to embed fonts in your output PDFs.
+Ghostscript can create a PDF output using `-sDEVICE=pdfwrite`. 
+Be aware that, if you're using one of Ghostscripts core fonts, then by default the font will NOT be embedded in the output PDF.
+[Override that default behaviour](https://stackoverflow.com/questions/41205112/ghostscript-stubbornly-refuses-to-embed-fonts) by adding this to your PS: 
+
+  `<< /NeverEmbed [ ] >> setdistillerparams`
+
   
-## Idiom: Get Clean Joins With closepath
-When you construct a closed path, instead of closing it explicitly, you should usually 
-close it with the `closepath` operator. 
-The reason is that it makes a visually pleasing join by default.
 
 
 ## Font Selection
@@ -978,35 +1008,6 @@ I'm not certain, but it seems that the same mechanism is not available when open
 In that case, you need to specify the full file path.
 
 
-## Embed fonts in PDFs
-It's always safest to embed fonts in your output PDFs.
-Ghostscript can create a PDF output using `-sDEVICE=pdfwrite`. 
-Be aware that, if you're using one of Ghostscripts core fonts, then by default the font will NOT be embedded in the output PDF.
-[Override that default behaviour](https://stackoverflow.com/questions/41205112/ghostscript-stubbornly-refuses-to-embed-fonts) by adding this to your PS: 
-
-  `<< /NeverEmbed [ ] >> setdistillerparams`
-
-  
-## Always setstrokeadjust to true
-When a straight line is finally rasterized, there are off-by-one pixel issues that can arise.
-
-For example, a grid of lines that are supposed to have the same line width can actually vary slightly in width.
-To minimize such issues, use:
-
-`true setstrokeadjust`
-
-## Convert a Character Code to a String
-A character code is a number. Sometimes you are given such numbers by a built-in operator. 
-You usually want to convert that number back into a string.
-The trick is to use the `put` operator. For example, the Blue Book has this snippet on page 167, Circular Text:
- 
-  `( ) dup 0 charcode put`
-  
-I'm not sure why `dup` is present here.
- 
-## Stroke before clip
-If you have a path that you want to both `stroke` and `clip`, you likely want to perform the stroke first.
-If you clip first, then half of the stroke will likely be cut off.
 
 ## Ensure the Stack is Empty
 After a page has been rendered, check to ensure the operand stack is indeed empty.
