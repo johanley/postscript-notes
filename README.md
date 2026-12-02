@@ -834,6 +834,14 @@ simple proc that helps with this.
   
 (Note that the operand stack is not affected by `save-restore` operations.)
 
+## Idiom: Wrap Pages With a `begin-end` Pair
+This acts as a backstop. 
+If you forget to use a `begin-end` pair in a proc which `def`s data, then that data will remain after the proc ends.
+If the data is defined in `userdict`, then that data will be there forever unless you delete it. 
+Since pages are meant to be independent of each other, this is usually undesireable.
+   
+(Note that the dictionary stack is not affected by `save-restore` operations.)
+
 
 
 ## Idiom: Save/Restore for Page Independence
@@ -1029,14 +1037,6 @@ the result can be displeasing when the text has large ascenders or descenders.
 
 To avoid this, one might compute the placement of the text using the height of a small letter *x*, and dividing by two.
 
-
-## Idiom: Wrap Pages With a `begin-end` Pair
-This acts as a backstop. 
-If you forget to use a `begin-end` pair in a proc which `def`s data, then that data will remain after the proc ends.
-If the data is defined in `userdict`, then that data will be there forever unless you delete it. 
-Since pages are meant to be independent of each other, this is usually undesireable.
-   
-(Note that the dictionary stack is not affected by `save-restore` operations.)
 
 
 ## Idiom: Use Unusual Dictionary Sizes
