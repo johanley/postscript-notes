@@ -602,6 +602,23 @@ It's possible to put that pattern into a proc, as a template:
 } draw 
 ```
 
+## Idiom: List The Contents of a Dictionary
+
+```
+% for debugging only
+% pass a dict; shows its keys and values on stdout
+/list-dict {
+ { == ==  } forall
+} bind def
+```
+
+## Idiom: Move all Dict Items to the Namespace
+A dict is passed on the operand stack.
+To move the contents of the dict into the namespace:
+```
+{def} forall
+``` 
+
 
 ## Idiom: Use Whitespace to Increase Legibility
 PS can be hard to read. 
@@ -823,15 +840,6 @@ You can control this in different ways. For example:
 * edit its ``Fontmap.GS`` config file, and add a line stating the name of the font and the corresponding file location
 
 
-## Idiom: List The Contents of a Dictionary
-
-```
-% for debugging only
-% pass a dict; shows its keys and values on stdout
-/list-dict {
- { == ==  } forall
-} bind def
-```
 
 ## Idiom: Redefine a Built-In Operator
 The PostScript language lets you to redefine the behaviour of built-in names.
@@ -902,12 +910,6 @@ Adobe has the idea of *color spaces*.
 You almost always use the CMYK color space for print outputs, and RGB for an output being viewed on a screen. 
 
 
-## Idiom: Move all Dict Items to the Namespace
-A dict is passed on the operand stack.
-To move the contents of the dict into the namespace:
-```
-{def} forall
-``` 
 
 ## Idiom: Define a Representative Scale
 A proc is usually related to some region of the page.
