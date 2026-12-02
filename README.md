@@ -829,10 +829,11 @@ The system will not inform you that you failed to consume it.
 
 After a page has been rendered, check to ensure the operand stack is indeed empty.
 You can do this using by temporarily putting a `pstack` at the end of the page.
+See also [debug.ps](https://github.com/johanley/postscript-notes/tree/master/examples/04.debug) for a 
+simple proc that helps with this.
   
 (Note that the operand stack is not affected by `save-restore` operations.)
 
-See [debug.ps](https://github.com/johanley/postscript-notes/tree/master/examples/04.debug) for a proc that helps with this.
 
 
 ## Idiom: Save/Restore for Page Independence
