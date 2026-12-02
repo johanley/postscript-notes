@@ -595,7 +595,7 @@ The `end` operator simply removes/destroys the temporary dictionary when it's no
 
 This is just the proper use of the dictionary stack, *whose primary purpose is to be a dynamic namespace*. 
 
-Warning: this is not 100% local, in the following sense: if proc A calls a helper proc B, then proc B sees the exact same dictionary stack as proc A.
+Warning: this is not 100% local, in the following sense: if proc A calls a helper proc B, then proc B initially sees the exact same dictionary stack as proc A.
 **In the language of object-oriented programming, the data you define in this way behaves more like an object's *field*, rather than a local variable defined in a method.**
 
 
@@ -638,6 +638,8 @@ It lets the caller look like this:
   } def-tmp
 }
 ```
+
+Personally, I find this attractive and pleasing to use. 
 
 ## Idiom: Consume Nameless Data Directly From the Stack
 
