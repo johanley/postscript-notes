@@ -574,6 +574,27 @@ You can both `stroke` and `fill` the same path by wrapping the first painting op
 If the same path is used more than once, consider defining the path in its own proc.
 
 
+## Idiom: Use Whitespace to Increase Legibility
+PS can be hard to read. 
+You have to sometimes concentrate on visualizing what operators are doing, and 
+track the state of the operand stack in your head. 
+
+Example:
+```
+{cell-dx 58 pct cell-dy 23 pct translate
+ data (tidal-range) get data (tides) get cell-dx 40 pct cell-dy 50 pct daily-tide-details} draw
+```
+
+If you add simple whitespace, to group together related items, then it's a bit easier to read. 
+You can also group together related items using line-breaks:
+```
+{cell-dx 58 pct   cell-dy 23 pct   translate
+ data(tidal-range)get   data(tides)get    
+ cell-dx 40 pct   cell-dy 50 pct 
+ daily-tide-details} draw
+```
+
+
 ## Idiom: Dictionary Scoped To A Procedure
 PS has no built-in scoping of variables to a procedure.
 You can achieve something roughly similar to that by using a temporary dictionary for your data.
@@ -738,26 +759,6 @@ When you construct a closed path, instead of closing it explicitly, you should u
 close it with the `closepath` operator. 
 The reason is that it makes a visually pleasing join by default.
 
-
-## Idiom: Use Whitespace to Increase Legibility
-PS can be hard to read. 
-You have to sometimes concentrate on visualizing what operators are doing, and 
-track the state of the operand stack in your head. 
-
-Example:
-```
-{cell-dx 58 pct cell-dy 23 pct translate
- data (tidal-range) get data (tides) get cell-dx 40 pct cell-dy 50 pct daily-tide-details} draw
-```
-
-If you add simple whitespace, to group together related items, then it's a bit easier to read. 
-You can also group together related items using line-breaks:
-```
-{cell-dx 58 pct   cell-dy 23 pct   translate
- data(tidal-range)get   data(tides)get    
- cell-dx 40 pct   cell-dy 50 pct 
- daily-tide-details} draw
-```
 
 ## Font Selection
 PostScript supports different [font types](https://en.wikipedia.org/wiki/PostScript_fonts).
