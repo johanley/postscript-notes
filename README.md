@@ -782,7 +782,16 @@ When you use percentages instead of absolute units, it will usually give you 90%
 Typically, you will still need to make small adjustments here and there to get it just right.
 The same is true on the web. 
 For example, the size of margins, *as a percent of the screen dimensions*, is usually larger when the screen is physically larger.
- 
+
+
+
+## Idiom: Embed fonts in PDFs
+It's always safest to embed fonts in your output PDFs.
+Ghostscript can create a PDF output using `-sDEVICE=pdfwrite`. 
+Be aware that, if you're using one of Ghostscripts core fonts, then by default the font will NOT be embedded in the output PDF.
+[Override that default behaviour](https://stackoverflow.com/questions/41205112/ghostscript-stubbornly-refuses-to-embed-fonts) by adding this to your PS: 
+
+  `<< /NeverEmbed [ ] >> setdistillerparams`
 
 ## Idiom: Always setstrokeadjust to true
 When a straight line is finally rasterized, there are off-by-one pixel issues that can arise.
@@ -858,14 +867,6 @@ Ghostscript has a variation on this idea:
 
 `(some-code.ps) runlibfile`
 
-
-## Embed fonts in PDFs
-It's always safest to embed fonts in your output PDFs.
-Ghostscript can create a PDF output using `-sDEVICE=pdfwrite`. 
-Be aware that, if you're using one of Ghostscripts core fonts, then by default the font will NOT be embedded in the output PDF.
-[Override that default behaviour](https://stackoverflow.com/questions/41205112/ghostscript-stubbornly-refuses-to-embed-fonts) by adding this to your PS: 
-
-  `<< /NeverEmbed [ ] >> setdistillerparams`
 
   
 
