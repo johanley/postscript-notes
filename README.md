@@ -819,6 +819,10 @@ When you construct a closed path, instead of closing it explicitly, you should u
 close it with the `closepath` operator. 
 The reason is that it makes a visually pleasing join by default.
 
+## Use CMYK for Print, RGB for Screens
+Adobe has the idea of *color spaces*. 
+You almost always use the CMYK color space for print outputs, and RGB for an output being viewed on a screen. 
+
 
 ## Idiom: Save/Restore for Page Independence
 **Adobe very strongly recommends having pages independent of each other.**
@@ -966,11 +970,6 @@ gsave
 grestore
 } def
 ```
-
-
-## Use CMYK for Print, RGB for Screens
-Adobe has the idea of *color spaces*. 
-You almost always use the CMYK color space for print outputs, and RGB for an output being viewed on a screen. 
 
 
 
