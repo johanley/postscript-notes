@@ -1018,10 +1018,10 @@ You might call this style *ragged-right*.
 
 In my own projects I have simple needs for text layout, and I use the ragged-right style.
 I just do the calculations for basic text flow directly in PostScript.
-You can find different variations in these files:
+You can find different techniques for text layout in these files:
 
-* [jagged-right.ps](https://github.com/johanley/postscript-notes/tree/master/examples/12.jagged-right),
-* [ragged-right.ps](https://github.com/johanley/postscript-notes/tree/master/examples/ragged-right), 
+* [jagged-right.ps](https://github.com/johanley/postscript-notes/tree/master/examples/12.jagged-right)
+* [ragged-right.ps](https://github.com/johanley/postscript-notes/tree/master/examples/ragged-right)
 * [fixed-line-breaks.ps](https://github.com/johanley/postscript-notes/tree/master/examples/13.fixed-line-breaks)
 
 The PS docs (from back in the day) encourage you to implement text flow in the program that generates PS code (in the *driver*).
