@@ -895,25 +895,41 @@ Ghostscript has a variation on this idea:
 
   
 ## Text Layout 
-Two common issues:
-* laying out large amounts of text - columns, alignment, justification, page breaks, widows/orphans
-* changing font to italic/bold and so on
+(The following assumes a language that is written left-to-right.)
 
-In print, one usually sees *fully justified* text, in which subtle (or not so subtle) changes to 
-whitespace (and sometimes other things) are made in order to have the text block smooth on the right. 
-This style is not easy to compute, and requires some tuning in order to get pleasing results.
+Two big issues:
+- laying out large amounts of text - justification, page breaks, widows/orphans
+- changing fonts: regular, bold and italic, and so on
 
-On the web, one usually sees text that is laid out with a *ragged-right* style, in which the text block is not 
-smooth on the right-hand side. This style is easier to compute than the fully justified style.
+For the general layout of blocks of text, there are three common choices.
+In order of increasing implementation complexity, they are:
+- fixed line breaks (for example code snippets or poetry)
+- ragged-right, where the right hand side is not vertically aligned (common for web pages)
+- fully justified, where the right hand side is vertically aligned (common for printed material)
+
+The first two styles are relatively easy to implement directly in PostScript, but the third one is not.
 
 In my own projects I have simple needs for text layout, and I use the ragged-right style.
 I just do the calculations directly in PostScript.
-
 You can find my experiments in text layout in these files:
+- [fixed-line-breaks.ps](https://github.com/johanley/postscript-notes/tree/master/examples/13.fixed-line-breaks)
+- [jagged-right.ps](https://github.com/johanley/postscript-notes/tree/master/examples/12.jagged-right)
+- [ragged-right.ps](https://github.com/johanley/postscript-notes/tree/master/examples/ragged-right)
 
-* [jagged-right.ps](https://github.com/johanley/postscript-notes/tree/master/examples/12.jagged-right)
-* [ragged-right.ps](https://github.com/johanley/postscript-notes/tree/master/examples/ragged-right)
-* [fixed-line-breaks.ps](https://github.com/johanley/postscript-notes/tree/master/examples/13.fixed-line-breaks)
+Implementing *fully justified* text requires some combination of:
+- changing the width of the space character
+- changing the spacing between glyphs
+- changing the font size
+
+To some degree, such changes subvert the intended design of the font.
+
+For printed material, I'm guessing that Adobe's *InDesign* tool is most often the tool used to layout the text.
+I have read that Adobe uses a proprietary algorithm to fully justify text, and it is not the same 
+as the [Knuth-Plass algorithm](https://en.wikipedia.org/wiki/Knuth%E2%80%93Plass_line-breaking_algorithm).
+
+(Personally, I have grown tired of the results I see in printed, fully justified text.
+Usually, the algorithm is visible to my eye. 
+I find the large whitespaces particularly annoying.)
 
 The PS docs (from back in the day) encourage you to implement text flow in the program that generates PS code (in the *driver*).
 From the Green Book:
