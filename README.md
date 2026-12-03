@@ -1009,16 +1009,16 @@ Two common issues:
 * laying out large amounts of text - columns, alignment, justification, page breaks, widows/orphans
 * in text flow, changing font to italic/bold and so on
 
-In print, one usually sees "fully justified" text, in which subtle (or not so subtle) changes to whitespace are 
+In print, one usually sees *fully justified* text, in which subtle (or not so subtle) changes to whitespace are 
 made in order to have the text block smooth on the right. 
+This style is not easy to implement, and requires some tuning in order to get pleasing results.
 
-On the web, one usually sees text that is laid out with a ragged-right style, in which the text block is not 
+On the web, one usually sees text that is laid out with a *ragged-right* style, in which the text block is not 
 smooth on the right-hand side. This style is easier to compute than the fully justified style.
-You might call this style *ragged-right*.
 
 In my own projects I have simple needs for text layout, and I use the ragged-right style.
-I just do the calculations for basic text flow directly in PostScript.
-You can find different techniques for text layout in these files:
+I just do the calculations directly in PostScript.
+You can find my experiments in text layout in these files:
 
 * [jagged-right.ps](https://github.com/johanley/postscript-notes/tree/master/examples/12.jagged-right)
 * [ragged-right.ps](https://github.com/johanley/postscript-notes/tree/master/examples/ragged-right)
