@@ -1018,6 +1018,7 @@ smooth on the right-hand side. This style is easier to compute than the fully ju
 
 In my own projects I have simple needs for text layout, and I use the ragged-right style.
 I just do the calculations directly in PostScript.
+
 You can find my experiments in text layout in these files:
 
 * [jagged-right.ps](https://github.com/johanley/postscript-notes/tree/master/examples/12.jagged-right)
@@ -1030,8 +1031,9 @@ From the Green Book:
 *"The application should always control placement of text, and should know the character widths beforehand."* 
 
 If it's done in the driver, then you'll likely need to read and parse font metric files in order 
-to compute the `currentpoint`. That takes more work.
-(If you restrict yourself to a monospaced font, you can avoid that kind of computation.)
+to compute the `currentpoint`. 
+That takes more work. 
+Personally, I've never felt the need to try this technique.
 
 
 ## Images Are Usually Referenced With Full Path Names (?)
