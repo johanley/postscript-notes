@@ -895,7 +895,7 @@ Ghostscript has a variation on this idea:
 
   
 ## Text Layout 
-(The following assumes a language that is written left-to-right.)
+(The following assumes a language that is written from left to right.)
 
 Two big issues:
 - laying out large amounts of text - justification, page breaks, widows/orphans
@@ -903,8 +903,8 @@ Two big issues:
 
 For the general layout of blocks of text, there are three common choices (in order of increasing implementation complexity):
 - fixed line breaks (code snippets or poetry, for example)
-- ragged-right, where the right hand side is not vertically aligned (common for web pages)
-- fully justified, where the right hand side is vertically aligned (common for printed material)
+- ragged-right, where the right-hand side is not vertically aligned (common for web pages)
+- fully justified, where the right-hand side is vertically aligned (common for printed material)
 
 The first two styles are relatively easy to implement directly in PostScript, but the third one is not.
 
@@ -922,7 +922,7 @@ Implementing *fully justified* text requires some combination of:
 
 To some degree, such changes subvert the intended design of the font.
 
-For printed material, I'm guessing that Adobe's *InDesign* tool is the most common tool used for text layout.
+For printed material, I'm guessing that Adobe's *InDesign* tool is the most commonly used tool for text layout.
 I have read that Adobe uses a proprietary algorithm to fully justify text, and it is not the same 
 as the [Knuth-Plass algorithm](https://en.wikipedia.org/wiki/Knuth%E2%80%93Plass_line-breaking_algorithm).
 
