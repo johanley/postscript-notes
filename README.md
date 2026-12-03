@@ -918,7 +918,7 @@ You can find my experiments in text layout in these files:
 Implementing *fully justified* text requires some combination of:
 - changing the width of the space character
 - changing the spacing between glyphs
-- changing the font size
+- changing the font size (slightly)
 
 To some degree, such changes subvert the intended design of the font.
 
