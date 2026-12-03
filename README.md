@@ -1004,22 +1004,34 @@ The `setpagedevice` operator has settings to control this, but it may be best to
 
 
 
-## Text Layout and Markup in the Driver
+## Text Layout 
 Two common issues:
 * laying out large amounts of text - columns, alignment, justification, page breaks, widows/orphans
-* in text flow, having to vary the font for italics/bold and so on
+* in text flow, changing font to italic/bold and so on
 
-Where is this logic implemented? There are ways to do it in PS, but it's not built into the core language.
-The PS docs encourage you to implement all of this in the program that generates PS code (in the *driver*).
+In print, one usually sees "fully justified" text, in which subtle (or not so subtle) changes to whitespace are 
+made in order to have the text block smooth on the right. 
 
+On the web, one usually sees text that is laid out with a ragged-right style, in which the text block is not 
+smooth on the right-hand side. This style is easier to compute than the fully justified style.
+You might call this style *ragged-right*.
+
+In my own projects I have simple needs for text layout, and I use the ragged-right style.
+I just do the calculations for basic text flow directly in PostScript.
+You can find different variations in these files:
+
+* [jagged-right.ps](https://github.com/johanley/postscript-notes/tree/master/examples/12.jagged-right),
+* [ragged-right.ps](https://github.com/johanley/postscript-notes/tree/master/examples/ragged-right), 
+* [fixed-line-breaks.ps](https://github.com/johanley/postscript-notes/tree/master/examples/13.fixed-line-breaks)
+
+The PS docs (from back in the day) encourage you to implement text flow in the program that generates PS code (in the *driver*).
 From the Green Book:
 
 *"The application should always control placement of text, and should know the character widths beforehand."* 
 
-That being said, you can certainly implement basic text flow completely in PostScript.
 If it's done in the driver, then you'll likely need to read and parse font metric files in order 
-to compute the `currentpoint`.
-(If you restrict yourself to a monospaced font, you can avoid this.)
+to compute the `currentpoint`. That takes more work.
+(If you restrict yourself to a monospaced font, you can avoid that kind of computation.)
 
 
 ## Images Are Usually Referenced With Full Path Names (?)
