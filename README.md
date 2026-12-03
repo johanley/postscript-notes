@@ -881,6 +881,7 @@ In this way, the injected page-drawing code doesn't usually need to use `begin`-
 However, this style has more chance of name collisions. 
 The most conservative style is for each proc to use its own local dictionary.
 
+
 ## Idiom: Include Files
 You can include one PS file in another by using the `run` operator.
 This simply opens a given file and injects its content into the current position.
@@ -893,6 +894,37 @@ Ghostscript has a variation on this idea:
 
 
   
+## Text Layout 
+Two common issues:
+* laying out large amounts of text - columns, alignment, justification, page breaks, widows/orphans
+* changing font to italic/bold and so on
+
+In print, one usually sees *fully justified* text, in which subtle (or not so subtle) changes to 
+whitespace (and sometimes other things) are made in order to have the text block smooth on the right. 
+This style is not easy to compute, and requires some tuning in order to get pleasing results.
+
+On the web, one usually sees text that is laid out with a *ragged-right* style, in which the text block is not 
+smooth on the right-hand side. This style is easier to compute than the fully justified style.
+
+In my own projects I have simple needs for text layout, and I use the ragged-right style.
+I just do the calculations directly in PostScript.
+
+You can find my experiments in text layout in these files:
+
+* [jagged-right.ps](https://github.com/johanley/postscript-notes/tree/master/examples/12.jagged-right)
+* [ragged-right.ps](https://github.com/johanley/postscript-notes/tree/master/examples/ragged-right)
+* [fixed-line-breaks.ps](https://github.com/johanley/postscript-notes/tree/master/examples/13.fixed-line-breaks)
+
+The PS docs (from back in the day) encourage you to implement text flow in the program that generates PS code (in the *driver*).
+From the Green Book:
+
+*"The application should always control placement of text, and should know the character widths beforehand."* 
+
+If it's done in the driver, then you'll likely need to read and parse font metric files in order 
+to compute the `currentpoint`. 
+That takes more work. 
+Personally, I've never felt the need to try this technique.
+
 
 
 ## Font Selection
@@ -1003,37 +1035,6 @@ The `setpagedevice` operator has settings to control this, but it may be best to
 (See Table 6.4 in the docs, and the `ImageShift` setting.)
 
 
-
-## Text Layout 
-Two common issues:
-* laying out large amounts of text - columns, alignment, justification, page breaks, widows/orphans
-* changing font to italic/bold and so on
-
-In print, one usually sees *fully justified* text, in which subtle (or not so subtle) changes to 
-whitespace (and sometimes other things) are made in order to have the text block smooth on the right. 
-This style is not easy to compute, and requires some tuning in order to get pleasing results.
-
-On the web, one usually sees text that is laid out with a *ragged-right* style, in which the text block is not 
-smooth on the right-hand side. This style is easier to compute than the fully justified style.
-
-In my own projects I have simple needs for text layout, and I use the ragged-right style.
-I just do the calculations directly in PostScript.
-
-You can find my experiments in text layout in these files:
-
-* [jagged-right.ps](https://github.com/johanley/postscript-notes/tree/master/examples/12.jagged-right)
-* [ragged-right.ps](https://github.com/johanley/postscript-notes/tree/master/examples/ragged-right)
-* [fixed-line-breaks.ps](https://github.com/johanley/postscript-notes/tree/master/examples/13.fixed-line-breaks)
-
-The PS docs (from back in the day) encourage you to implement text flow in the program that generates PS code (in the *driver*).
-From the Green Book:
-
-*"The application should always control placement of text, and should know the character widths beforehand."* 
-
-If it's done in the driver, then you'll likely need to read and parse font metric files in order 
-to compute the `currentpoint`. 
-That takes more work. 
-Personally, I've never felt the need to try this technique.
 
 
 ## Images Are Usually Referenced With Full Path Names (?)
