@@ -1007,11 +1007,11 @@ The `setpagedevice` operator has settings to control this, but it may be best to
 ## Text Layout 
 Two common issues:
 * laying out large amounts of text - columns, alignment, justification, page breaks, widows/orphans
-* in text flow, changing font to italic/bold and so on
+* changing font to italic/bold and so on
 
-In print, one usually sees *fully justified* text, in which subtle (or not so subtle) changes to whitespace are 
-made in order to have the text block smooth on the right. 
-This style is not easy to implement, and requires some tuning in order to get pleasing results.
+In print, one usually sees *fully justified* text, in which subtle (or not so subtle) changes to 
+whitespace (and sometimes other things) are made in order to have the text block smooth on the right. 
+This style is not easy to compute, and requires some tuning in order to get pleasing results.
 
 On the web, one usually sees text that is laid out with a *ragged-right* style, in which the text block is not 
 smooth on the right-hand side. This style is easier to compute than the fully justified style.
