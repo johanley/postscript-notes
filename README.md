@@ -848,7 +848,7 @@ The typical way to accomplish this is to wrap the code that generates a page in 
 In this way, the state of memory (local VM, not global VM) is saved at the beginning of the page, and restored at the end, such that each page 
 starts with local VM memory that is in the exact same state.
 
-Remember that VM holds only composite objects. 
+Remember that VM holds only composite objects (dictionaries, arrays, and strings).
 
 Here's an example. It includes some DSC comments (Document Structuring Conventions):
 
