@@ -823,6 +823,49 @@ The reason is that it makes a visually pleasing join by default.
 Adobe has the idea of *color spaces*. 
 You almost always use the CMYK color space for print outputs, and RGB for an output being viewed on a screen. 
 
+## Show the currentpoint
+
+Knowing "where you are" on the page is often important.
+Here's a proc that draws a little circle and cross at the `currentpoint`, in red.
+It also indicates the directions of the x-axis and y-axis in different colours. 
+
+```
+% size-r 
+% debugging - show the location of the currentpoint 
+% the +X-axis is in red, the +Y-axis in green
+% the currentpoint must exist
+% pass a representative size for the marks made by this proc
+/show-currentpoint {
+gsave
+ /r exch def
+ currentpoint   
+ /y exch def
+ /x exch def
+ r 0.1 mul setlinewidth
+ 
+ % circle in red
+ 0.5 0 0 setrgbcolor
+ newpath    % we want the currentpoint, but not the currentpath           
+ x y moveto
+ x y r 0 360 arc 
+ stroke
+
+ % x-axis in red
+ x y moveto        
+ r neg 0   rmoveto 
+ r 3 mul 0 rlineto % horizontal
+ stroke
+ 
+ % y-axis in green
+ 0 0.5 0 setrgbcolor
+ x y moveto  
+ 0 r neg  rmoveto 
+ 0 r 3 mul rlineto % vertical
+ stroke
+grestore
+} def
+```
+
 ## Idiom: Ensure the Stack is Empty
 If you fail to consume things on the stack, then they will remain there forever. 
 The system will not inform you that you failed to consume it.
@@ -998,48 +1041,6 @@ the problem domain, instead of the regular `xy` coordinates:
 } def
 ```
 
-## Show the currentpoint
-
-Knowing "where you are" on the page is often important.
-Here's a proc that draws a little circle and cross at the `currentpoint`, in red.
-It also indicates the directions of the x-axis and y-axis in different colours. 
-
-```
-% size-r 
-% debugging - show the location of the currentpoint 
-% the +X-axis is in red, the +Y-axis in green
-% the currentpoint must exist
-% pass a representative size for the marks made by this proc
-/show-currentpoint {
-gsave
- /r exch def
- currentpoint   
- /y exch def
- /x exch def
- r 0.1 mul setlinewidth
- 
- % circle in red
- 0.5 0 0 setrgbcolor
- newpath    % we want the currentpoint, but not the currentpath           
- x y moveto
- x y r 0 360 arc 
- stroke
-
- % x-axis in red
- x y moveto        
- r neg 0   rmoveto 
- r 3 mul 0 rlineto % horizontal
- stroke
- 
- % y-axis in green
- 0 0.5 0 setrgbcolor
- x y moveto  
- 0 r neg  rmoveto 
- 0 r 3 mul rlineto % vertical
- stroke
-grestore
-} def
-```
 
 
 
