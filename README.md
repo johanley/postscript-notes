@@ -840,15 +840,15 @@ If you forget to use a `begin-end` pair in a proc which `def`s data, then that d
 If the data is defined in `userdict`, then that data will be there forever unless you delete it. 
 Since pages are meant to be independent of each other, this is usually undesireable.
    
-(Note that the dictionary stack is not affected by `save-restore` operations.)
-
 
 
 ## Idiom: Save/Restore for Page Independence
 **Adobe very strongly recommends having pages independent of each other.**
 The typical way to accomplish this is to wrap the code that generates a page in a ``save\restore`` pair.
-In this way, the state of memory (local VM, not global VM) is saved at the beginning of the page, and resurrected at the end, such that each page 
+In this way, the state of memory (local VM, not global VM) is saved at the beginning of the page, and restored at the end, such that each page 
 starts with local VM memory that is in the exact same state.
+
+Remember that VM holds only composite objects. 
 
 Here's an example. It includes some DSC comments (Document Structuring Conventions):
 
@@ -863,9 +863,13 @@ Here's an example. It includes some DSC comments (Document Structuring Conventio
   %%PageTrailer  
 ```
 
-The `save`-`restore` will revert the dictionary stack (and other things) back to some initial state.
+The `restore` will restore state back to that referenced by an earlier `save`:
+- revert composite objects in local VM back to an earlier state
+- revert the graphics state using `grestoreall`
+- close files opened since the `save`
 
-Or, if you prefer, you might combine both idioms for page-drawing code, like so: 
+
+You might combine two idioms for page-drawing code, like so: 
 
 ```
 /pgsave save def
@@ -879,7 +883,7 @@ pgsave restore
 Typically, this would be implemented as a template, into which your driver would inject page-drawing code for each page.
 In this way, the injected page-drawing code doesn't usually need to use `begin`-`end` pairs anywhere.
 However, this style has more chance of name collisions. 
-The most conservative style is for each proc to use its own local dictionary.
+The most conservative style is for each proc to define its own dictionary.
 
 
 ## Idiom: Include Files
