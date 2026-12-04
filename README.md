@@ -912,22 +912,6 @@ The `restore` will restore state back to that referenced by an earlier `save`:
 - close files opened since the `save`
 
 
-You might combine two idioms for page-drawing code, like so: 
-
-```
-/pgsave save def
- 20 dict begin
-   ..the page is drawn here..
-   ..more begin-end pairs are not usually needed..
- end
-pgsave restore 
-``` 
-
-Typically, this would be implemented as a template, into which your driver would inject page-drawing code for each page.
-In this way, the injected page-drawing code doesn't usually need to use `begin`-`end` pairs anywhere.
-However, this style has more chance of name collisions. 
-The most conservative style is for each proc to define its own dictionary.
-
 
 ## Idiom: Include Files
 You can include one PS file in another by using the `run` operator.
