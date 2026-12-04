@@ -907,7 +907,8 @@ Here's an example. It includes some DSC comments (Document Structuring Conventio
 ```
 
 The `restore` will restore state back to that referenced by an earlier `save`:
-- revert composite objects in local VM back to an earlier state
+- composite objects in local VM created BEFORE the `save`: revert any changes to them
+- composite objects in local VM created AFTER the `save`: discard them
 - revert the graphics state using `grestoreall`
 - close files opened since the `save`
 
