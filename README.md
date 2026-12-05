@@ -138,7 +138,8 @@ I take that as a testament to the intelligence and taste of the language designe
 
 These gaps were the only real annoyance I had with the language.
 On the other hand, filling in the gaps was actually rather educational, and taught me important things about PostScript.
-You can see my version of filling the gaps in the [provided examples](https://github.com/johanley/postscript-notes/tree/master/examples).
+
+You can see my version of filling-the-gaps in the [provided examples](https://github.com/johanley/postscript-notes/tree/master/examples).
 
 ## PS as a Programming Language
 * a special-purpose language for describing documents
