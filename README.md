@@ -510,7 +510,7 @@ After this is done, the new font, under the new name you have given it, is avail
 
 Personally, I use the windows-1252 encoding. 
 The procedure I use to re-encode my fonts is longer. 
-It can be found in the examples, in 
+It can be found in the examples, in the `windowize` proc defined in 
 [fonts.ps](https://github.com/johanley/postscript-notes/tree/master/examples/05.font-management).
 
 
