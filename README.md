@@ -821,7 +821,7 @@ The reason is that it makes a visually pleasing join by default.
 
 ## Use CMYK for Print, RGB for Screens
 Adobe has the idea of *color spaces*. 
-You almost always use the CMYK color space for print outputs, and RGB for an output being viewed on a screen. 
+The CMYK color space is used for print outputs, and the RGB color space is used for things viewed on a screen. 
 
 ## Show the currentpoint
 
