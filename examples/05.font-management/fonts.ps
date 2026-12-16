@@ -383,7 +383,6 @@
 % font-name percent
 % The font name as a /my-fonts /lookup key, and the percentage of the CURRENT font-size.
 % Sets the current font.
-% SHOULD THIS BE REMOVED? 
 /r-use-font {
   my-fonts /current get /percent get  pct % a percent of a percent
   use-font
@@ -404,4 +403,10 @@
     1000 mul
   } if
   % DO ANY OTHER FONT TYPES HAVE A FONT MATRIX DIFFERENT FROM [1 0 0 1 0 0]?
+} bind def
+
+
+% Return the current font size as a percentage of the default font size specified in my-fonts.
+/current-font-size-pct {
+  my-fonts /current get /percent get 
 } bind def

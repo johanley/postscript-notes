@@ -86,5 +86,18 @@ init-my-fonts
   10 55 pmoveto 
   (\341f \174 y\361) show 
 
+  % use r-use-font, and then revert back to the orig font size 
+  % (in case using gsave-grestore to do this is not desirable)
+  10 50 pmoveto 
+  (regular) 80 use-font 
+  (Regular 80) show % start with 80% of default font size
+  
+  /orig-font-size-pct current-font-size-pct def % 80%; save for later
+  (regular) 50 r-use-font                       % 0.5*80 = 40% of default size
+  ( Regular 40 ) show
+  
+  (regular) orig-font-size-pct use-font % back to 80% of default size
+  (Regular 80) show 
+
 pgsave restore
 showpage

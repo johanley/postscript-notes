@@ -1,7 +1,4 @@
-C:\johanley\ProjectsPhoton\postscript-notes\examples\05.font-management>echo %GS_FONTPATH%
-C:\Windows\Fonts;C:\Users\Owner\AppData\Local\Microsoft\Windows\Fonts
-
-C:\johanley\ProjectsPhoton\postscript-notes\examples\05.font-management>C:\ghostscript\gs10.08.0\bin\gswin64c.exe -dNOSAFER -sDEVICE=pdfwrite  -o fonts-use-georgia.pdf fonts-use-georgia.ps
+C:\johanley\ProjectsPhoton\postscript-notes\examples\05.font-management>C:\ghostscript\gs10.08.0\bin\gswin64c.exe -dNOSAFER -sDEVICE=pdfwrite -o fonts-use-georgia.pdf fonts-use-georgia.ps
 GPL Ghostscript 10.08.0 (2026-09-08)
 Copyright (C) 2026 Artifex Software, Inc.  All rights reserved.
 This software is supplied under the GNU AGPLv3 and comes with NO WARRANTY:
@@ -16,38 +13,46 @@ see the file COPYING for details.
 Scanning C:\Windows\Fonts for fonts... 380 files, 188 scanned, 166 new fonts.
 Can't find (or can't open) font file %rom%Resource/Font/%rom%Re.
 Can't find (or can't open) font file Georgia.
-Loading Georgia font from C:\Windows\Fonts/georgia.ttf... 6331984 4957306 2425888 1085935 1 done.
-(Windowized font. /FontName:)
-(Georgia)
+Loading Georgia font from C:\Windows\Fonts/georgia.ttf... 6344620 4961599 2425888 1088859 1 done.
+(Re-encoded font.)
+(windows-1252)
+(/FontName:)
+/MyRegular
 (/FontType:)
 42
 (/FontMatrix scale-x:)
 1.0
 Can't find (or can't open) font file %rom%Resource/Font/%rom%Resource/.
 Can't find (or can't open) font file Georgia-Italic.
-Loading Georgia-Italic font from C:\Windows\Fonts/georgiai.ttf... 6352184 4967210 2850980 1496524 1 done.
-(Windowized font. /FontName:)
-(Georgia-Italic)
+Loading Georgia-Italic font from C:\Windows\Fonts/georgiai.ttf... 6364820 4971503 2850980 1499646 1 done.
+(Re-encoded font.)
+(windows-1252)
+(/FontName:)
+/MyItalic
 (/FontType:)
 42
 (/FontMatrix scale-x:)
 1.0
 Can't find (or can't open) font file %rom%Resource/Font/%rom%Resourc.
 Can't find (or can't open) font file Georgia-Bold.
-Loading Georgia-Bold font from C:\Windows\Fonts/georgiab.ttf... 6352184 4973680 3301212 1916999 1 done.
-(Windowized font. /FontName:)
-(Georgia-Bold)
+Loading Georgia-Bold font from C:\Windows\Fonts/georgiab.ttf... 6364820 4977973 3301212 1920583 1 done.
+(Re-encoded font.)
+(windows-1252)
+(/FontName:)
+/MyBold
 (/FontType:)
 42
 (/FontMatrix scale-x:)
 1.0
-Loading NimbusMonoPS-Regular font from %rom%Resource/Font/NimbusMonoPS-Regular... 6567296 5182251 3321412 1936964 1 done.
-(Windowized font. /FontName:)
-/Courier
+Loading NimbusMonoPS-Regular font from %rom%Resource/Font/NimbusMonoPS-Regular... 6559732 5183288 3321412 1941122 1 done.
+(Re-encoded font.)
+(windows-1252)
+(/FontName:)
+/MyNumeric
 (/FontType:)
 1
 (/FontMatrix scale-x:)
 0.001
-Loading StandardSymbolsPS font from %rom%Resource/Font/StandardSymbolsPS... 6716344 5332043 3361812 1985149 2 done.
+Loading StandardSymbolsPS font from %rom%Resource/Font/StandardSymbolsPS... 6708780 5333168 3382012 1996219 2 done.
 
 C:\johanley\ProjectsPhoton\postscript-notes\examples\05.font-management>
