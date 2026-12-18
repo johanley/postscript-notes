@@ -1,0 +1,143 @@
+%!PS-Adobe-3.0
+
+(../02.using/using.ps) run
+(../09.table/table.ps) using
+
+% Using a given font, render a table for showing all the glyphs (marks) made by the font.
+% Use all byte values 0..255.
+% This is suitable only for a single-byte encoding.
+% This example uses only fonts that are built-in to PostScript.
+
+% Example command line:
+% C:\ghostscript\gs10.08.0\bin\gswin64c.exe -dNOSAFER -sDEVICE=pdfwrite -o glyph-table.pdf glyph-table.ps
+
+% Show a 16*16 table with one cell for each glyph corresponding to character codes 0..255.
+% This implementation is hard-coded using octal literals; this should make it independent of the file encoding (I think).
+/show-glyph-table {
+  wd 10 pct 
+  ht 85 pct translate % to the top-left of the table  
+  /cw wd 4 pct def % all the cols are the same width
+  % pass in a table-dict to the /basic-table proc
+  <<  
+    /row-ht cw
+    /col-widths [cw cw cw cw cw cw cw cw cw cw cw cw cw cw cw cw]
+    /pad cw 0.20 mul
+    /show-all-grid-lines? true
+    % is there a loop that can do this? with the octal literals?
+    /cells [ 
+      [ 
+       {(\000)LF} {(\001)LF}  {(\002)LF}  {(\003)LF} {(\004)LF} {(\005)LF} {(\006)LF} {(\007)LF}
+       {(\010)LF} {(\011)LF}  {(\012)LF}  {(\013)LF} {(\014)LF} {(\015)LF} {(\016)LF} {(\017)LF}
+      ]
+      [ 
+       {(\020)LF} {(\021)LF}  {(\022)LF}  {(\023)LF} {(\024)LF} {(\025)LF} {(\026)LF} {(\027)LF}
+       {(\030)LF} {(\031)LF}  {(\032)LF}  {(\033)LF} {(\034)LF} {(\035)LF} {(\036)LF} {(\037)LF}
+      ]
+      [ 
+       {(\040)LF} {(\041)LF}  {(\042)LF}  {(\043)LF} {(\044)LF} {(\045)LF} {(\046)LF} {(\047)LF}
+       {(\050)LF} {(\051)LF}  {(\052)LF}  {(\053)LF} {(\054)LF} {(\055)LF} {(\056)LF} {(\057)LF}
+      ]
+      [ 
+       {(\060)LF} {(\061)LF}  {(\062)LF}  {(\063)LF} {(\064)LF} {(\065)LF} {(\066)LF} {(\067)LF}
+       {(\070)LF} {(\071)LF}  {(\072)LF}  {(\073)LF} {(\074)LF} {(\075)LF} {(\076)LF} {(\077)LF}
+      ]
+      [ 
+       {(\100)LF} {(\101)LF}  {(\102)LF}  {(\103)LF} {(\104)LF} {(\105)LF} {(\106)LF} {(\107)LF}
+       {(\110)LF} {(\111)LF}  {(\112)LF}  {(\113)LF} {(\114)LF} {(\115)LF} {(\116)LF} {(\117)LF}
+      ]
+      [ 
+       {(\120)LF} {(\121)LF}  {(\122)LF}  {(\123)LF} {(\124)LF} {(\125)LF} {(\126)LF} {(\127)LF}
+       {(\130)LF} {(\131)LF}  {(\132)LF}  {(\133)LF} {(\134)LF} {(\135)LF} {(\136)LF} {(\137)LF}
+      ]
+      [ 
+       {(\140)LF} {(\141)LF}  {(\142)LF}  {(\143)LF} {(\144)LF} {(\145)LF} {(\146)LF} {(\147)LF}
+       {(\150)LF} {(\151)LF}  {(\152)LF}  {(\153)LF} {(\154)LF} {(\155)LF} {(\156)LF} {(\157)LF}
+      ]
+      [ 
+       {(\160)LF} {(\161)LF}  {(\162)LF}  {(\163)LF} {(\164)LF} {(\165)LF} {(\166)LF} {(\167)LF}
+       {(\170)LF} {(\171)LF}  {(\172)LF}  {(\173)LF} {(\174)LF} {(\175)LF} {(\176)LF} {(\177)LF}
+      ]
+      [ 
+       {(\200)LF} {(\201)LF}  {(\202)LF}  {(\203)LF} {(\204)LF} {(\205)LF} {(\206)LF} {(\207)LF}
+       {(\210)LF} {(\211)LF}  {(\212)LF}  {(\213)LF} {(\214)LF} {(\215)LF} {(\216)LF} {(\217)LF}
+      ]
+      [ 
+       {(\220)LF} {(\221)LF}  {(\222)LF}  {(\223)LF} {(\224)LF} {(\225)LF} {(\226)LF} {(\227)LF}
+       {(\230)LF} {(\231)LF}  {(\232)LF}  {(\233)LF} {(\234)LF} {(\235)LF} {(\236)LF} {(\237)LF}
+      ]
+      [ 
+       {(\240)LF} {(\241)LF}  {(\242)LF}  {(\243)LF} {(\244)LF} {(\245)LF} {(\246)LF} {(\247)LF}
+       {(\250)LF} {(\251)LF}  {(\252)LF}  {(\253)LF} {(\254)LF} {(\255)LF} {(\256)LF} {(\257)LF}
+      ]
+      [ 
+       {(\260)LF} {(\261)LF}  {(\262)LF}  {(\263)LF} {(\264)LF} {(\265)LF} {(\266)LF} {(\267)LF}
+       {(\270)LF} {(\271)LF}  {(\272)LF}  {(\273)LF} {(\274)LF} {(\275)LF} {(\276)LF} {(\277)LF}
+      ]
+      [ 
+       {(\300)LF} {(\301)LF}  {(\302)LF}  {(\303)LF} {(\304)LF} {(\305)LF} {(\306)LF} {(\307)LF}
+       {(\310)LF} {(\311)LF}  {(\312)LF}  {(\313)LF} {(\314)LF} {(\315)LF} {(\316)LF} {(\317)LF}
+      ]
+      [ 
+       {(\320)LF} {(\321)LF}  {(\322)LF}  {(\323)LF} {(\324)LF} {(\325)LF} {(\326)LF} {(\327)LF}
+       {(\330)LF} {(\331)LF}  {(\332)LF}  {(\333)LF} {(\334)LF} {(\335)LF} {(\336)LF} {(\337)LF}
+      ]
+      [ 
+       {(\340)LF} {(\341)LF}  {(\342)LF}  {(\343)LF} {(\344)LF} {(\345)LF} {(\346)LF} {(\347)LF}
+       {(\350)LF} {(\351)LF}  {(\352)LF}  {(\353)LF} {(\355)LF} {(\355)LF} {(\356)LF} {(\357)LF}
+      ]
+      [ 
+       {(\360)LF} {(\361)LF}  {(\362)LF}  {(\363)LF} {(\364)LF} {(\365)LF} {(\366)LF} {(\367)LF}
+       {(\370)LF} {(\371)LF}  {(\372)LF}  {(\373)LF} {(\375)LF} {(\375)LF} {(\376)LF} {(\377)LF}
+      ]
+    ]
+  >>
+  basic-table
+  pop pop % because here we don't use the returned xs and ys
+} bind def
+
+/page-width  8.5 72 mul def
+/page-height 11 72 mul def % absolute values
+<</PageSize [page-width  page-height]>> setpagedevice  
+<< /NeverEmbed [ ] >> setdistillerparams  % always embed fonts
+true setstrokeadjust  % minimizes off-by-one-pixel line issues
+
+/wd page-width def
+/ht page-height def
+
+/pgsave save def     
+  /Helvetica 12 selectfont 
+  wd 10 pct 
+  ht 90 pct moveto 
+  (Helvetica: ) show
+  show-glyph-table
+pgsave restore
+showpage
+
+/pgsave save def     
+  /Times-Roman 12 selectfont 
+  wd 10 pct 
+  ht 90 pct moveto 
+  (Times-Roman: ) show
+  show-glyph-table
+pgsave restore
+showpage
+
+/pgsave save def     
+  /Courier 12 selectfont 
+  wd 10 pct 
+  ht 90 pct moveto 
+  (Courier: ) show
+  show-glyph-table
+pgsave restore
+showpage
+
+/pgsave save def     
+  /Helvetica 12 selectfont 
+  wd 10 pct 
+  ht 90 pct moveto 
+  (Symbol: ) show
+  /Symbol 12 selectfont 
+  show-glyph-table % \201 seems to be undocumented in the Red Book; Ghostscript added it?
+pgsave restore
+showpage
+
