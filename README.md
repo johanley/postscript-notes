@@ -921,6 +921,17 @@ The `restore` will restore state back to that referenced by an earlier `save`:
 - revert the graphics state using `grestoreall`
 - close files opened since the `save`
 
+This task is a good candidate for defining a template procedure: 
+```
+% {}
+% The sole argument is the proc that renders the content of the page.
+/show-the-page {
+  /pgsave save def
+  exec % the proc passed as an argument
+  pgsave restore
+  showpage
+} bind def
+```
 
 
 ## Idiom: Include Files
