@@ -604,6 +604,19 @@ It's possible to put that pattern into a proc, as a template:
 } draw 
 ```
 
+## Idiom: Template Pattern
+The above is an instance of using a procedure to define a *template*.
+The implementation of a template proc looks like this:
+```
+% {}
+% pass a procedure to do-stuff
+/do-stuff {
+  % ... code goes here
+  exec % execute the proc passed as an argument
+  % ... code goes here
+} bind def
+``` 
+
 ## Idiom: List The Contents of a Dictionary
 
 ```
