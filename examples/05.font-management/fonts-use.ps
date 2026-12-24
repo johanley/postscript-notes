@@ -2,9 +2,15 @@
 
 (../02.using/using.ps) run
 (../01.base/base.ps) using
+(../04.debug/debug.ps) using
+(../07.strings/strings.ps) using
 (fonts.ps) using
 
 % THIS EXAMPLE USES FONTS THAT ARE PART OF THE BUILT-IN DEFAULT FONTS FOR POSTSCRIPT/PDF.
+
+% Example command line:
+% C:\ghostscript\gs10.08.0\bin\gswin64c.exe -dNOSAFER -sDEVICE=pdfwrite -o fonts-use.pdf fonts-use.ps
+
 
 % x-pct y-pct 
 % Moveto, but using percentages of /page-width and /page-height.
@@ -14,6 +20,14 @@
   page-width exch pct % y x
   exch % x y 
   moveto 
+} bind def
+
+% str
+% The string is a simple label to identify the calling code.
+/debug-fs {
+  (: the current-font-size and pct-size:) str-concat here
+  current-font-size  ==
+  current-font-size-pct  ==
 } bind def
 
 /page-width  8.5 72 mul def
@@ -84,14 +98,16 @@ init-my-fonts
   10 50 pmoveto 
   (regular) 80 use-font 
   (Regular 80) show % start with 80% of default font size
+  (F1 orig) debug-fs
   
   /orig-font-size-pct current-font-size-pct def % 80%; save for later
   (regular) 50 r-use-font                       % 0.5*80 = 40% of default size
   ( Regular 40 ) show
+  (F2 relative to F1) debug-fs
   
   (regular) orig-font-size-pct use-font % back to 80% of default size
   (Regular 80) show 
-
+  (F3 back to F1) debug-fs
   
 pgsave restore
 showpage
