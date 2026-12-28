@@ -11,15 +11,18 @@
 % https://stackoverflow.com/questions/3618194/how-to-determine-string-height-in-postscript luser droog
 /text-dim {
   gsave
+    newpath % because charpath appends
     0 0 moveto % a temporary currentpoint
     % the bounding box of the text
-    false charpath flattenpath pathbbox % x0 y0 x1 y1
+    false charpath % appends to the PATH!
+    flattenpath pathbbox % x0 y0 x1 y1
   grestore
   3 -1 roll sub % x0 x1 dy
   3 1 roll sub % dy -dx
   -1 mul % dy dx
   exch % dx dy
 } bind def
+
 
 % str -> num
 % Return the width of the given string's PATH in the current font.
