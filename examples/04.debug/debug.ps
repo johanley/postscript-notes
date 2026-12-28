@@ -101,3 +101,15 @@
     grestore
   end
 } bind def
+
+% Show the current transformation matrix. 
+% The CTM matrix is implemented as an array of 6 numbers:
+%
+% [a b c d tx ty]
+%
+% With the coordinate transformation as:
+%   x' = ax + cy + tx
+%   y' = bx + dy + ty
+/show-ctm {
+  matrix currentmatrix ==
+} bind def
