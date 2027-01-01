@@ -618,6 +618,48 @@ The implementation of a template proc looks like this:
 ``` 
 This can be easily extended to take more than one proc as an argument, a kind of *double template*.
 
+## Idiom: Page Suppression
+For large documents, it can be helpful to temporarily suppress the creation of most pages, in order to speed up the build of the 
+page you are currently working on.
+
+```
+% Change to FALSE to suppress most pages (for example, 
+% to suppress pages you have already completed).
+/emit? true def
+
+% {render-page} bool 
+% A template for rendering a full page.
+/make-page {
+  {
+    /pgsave save def     
+    exec % the passed proc
+    pgsave restore
+    showpage
+    % warn if stack is not empty
+    % currentdict length == % see if it grows in size
+  } 
+  { pop } % discard the passed proc; it won't be processed
+  ifelse 
+} bind def
+
+... 
+
+{
+ ..page 25 content..
+} emit? make-page
+
+{
+ ..page 26 content..
+} emit? make-page
+
+
+% Set the bool param explicitly to 'true' for the page 
+% you are currently working on.
+{
+ ..page content..
+} true make-page
+``` 
+
 ## Idiom: List The Contents of a Dictionary
 
 ```
