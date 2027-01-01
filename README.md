@@ -619,7 +619,7 @@ The implementation of a template proc looks like this:
 This can be easily extended to take more than one proc as an argument, a kind of *double template*.
 
 ## Idiom: Page Suppression
-For large documents, it can be helpful to temporarily suppress the creation of most pages, in order to speed up the build of the 
+For large documents, it can be helpful to temporarily suppress the creation of most pages, in order to speed up building the 
 page you are currently working on.
 
 ```
