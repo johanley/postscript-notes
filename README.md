@@ -616,6 +616,7 @@ The implementation of a template proc looks like this:
   % ... code goes here
 } bind def
 ``` 
+This can be easily extended to take more than one proc as an argument, a kind of *double template*.
 
 ## Idiom: List The Contents of a Dictionary
 
